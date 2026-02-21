@@ -1,33 +1,101 @@
-﻿<!DOCTYPE html>
-<html>
+﻿<!doctype html>
+<html lang="en">
 <head>
-    <title>Contact - ChrisBnBHouse</title>
-    <link rel="stylesheet" href="/style/styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Contact ChrisBnBHouse." />
+    <title>ChrisBnBHouse | Contact</title>
+    <link rel="stylesheet" href="style/styles.css" />
+    <script defer src="root/script.js"></script>
 </head>
+
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <nav class="navbar">
-        <div class="logo">ChrisBnBHouse</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="site-header">
+        <div class="container">
+            <div class="navbar">
+                <a class="brand" href="index.html" aria-label="ChrisBnBHouse Home">ChrisBnBHouse</a>
+                <nav aria-label="Primary navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html" aria-current="page">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
 
-    <div class="page-content">
-        <h2>Contact Us</h2>
-        <form>
-            <input type="text" placeholder="Your Name">
-            <input type="email" placeholder="Your Email">
-            <textarea placeholder="Your Message"></textarea>
-            <button class="submit-btn">Send Message</button>
-        </form>
-    </div>
+    <main id="main" class="container">
+        <section class="page-hero">
+            <h1>Contact us</h1>
+            <p class="lead">
+                Send a message and we’ll get back to you. This form includes basic client-side validation for the prototype.
+            </p>
+        </section>
 
-    <footer class="footer">
-        © 2026 ChrisBnBHouse. All rights reserved.
+        <section class="two-col" aria-label="Contact section">
+            <div class="panel">
+                <h2 class="section-title">Message form</h2>
+
+                <form id="contactForm" class="form" novalidate>
+                    <div>
+                        <label for="fullName">Full name</label>
+                        <input id="fullName" name="fullName" type="text" autocomplete="name" />
+                        <div class="hint" id="hintName" aria-live="polite"></div>
+                    </div>
+
+                    <div>
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email" autocomplete="email" />
+                        <div class="hint" id="hintEmail" aria-live="polite"></div>
+                    </div>
+
+                    <div>
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message"></textarea>
+                        <div class="hint" id="hintMsg" aria-live="polite"></div>
+                    </div>
+
+                    <button class="btn" type="submit">Send message</button>
+                    <p id="contactSuccess" aria-live="polite" style="margin:8px 0 0;"></p>
+                </form>
+            </div>
+
+            <aside class="panel" aria-label="Contact details">
+                <h2 class="section-title">Details</h2>
+
+                <ul class="contact-list">
+                    <li class="contact-item">
+                        <img class="icon-img" src="assets/icons/phone.svg" alt="" aria-hidden="true">
+                    </li>
+                    <li class="contact-item">
+                        <img class="icon-img" src="assets/icons/mail.svg" alt="" aria-hidden="true">
+                        <span>hello@chrisbnbhouse.example</span>
+                    </li>
+                    <li class="contact-item">
+                        <img class="icon-img" src="assets/icons/pin.svg" alt="" aria-hidden="true">
+                        <span>Chester, United Kingdom</span>
+                    </li>
+                </ul>
+
+                <div class="map" aria-label="Map location">
+                    <!-- Google Maps embed (no API key required). You can change location -->
+                    <iframe title="Map showing Chester, United Kingdom"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.google.com/maps?q=Chester%20UK&output=embed">
+                    </iframe>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>© <span id="year"></span> ChrisBnBHouse. All rights reserved.</small>
+        </div>
     </footer>
-
 </body>
 </html>

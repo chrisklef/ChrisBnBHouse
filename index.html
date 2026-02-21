@@ -1,53 +1,120 @@
-﻿<!DOCTYPE html>
-<html>
+﻿<!doctype html>
+<html lang="en">
 <head>
-    <title>ChrisBnBHouse</title>
-    <link rel="stylesheet" href="/style/styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="ChrisBnBHouse - Book your stay with comfort and style." />
+    <title>ChrisBnBHouse | Home</title>
+    <link rel="stylesheet" href="style/styles.css" />
+    <script defer src="root/script.js"></script>
 </head>
+
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <nav class="navbar">
-        <div class="logo">ChrisBnBHouse</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="site-header">
+        <div class="container">
+            <div class="navbar">
+                <a class="brand" href="index.html" aria-label="ChrisBnBHouse Home">ChrisBnBHouse</a>
 
-    <section class="hero">
-        <h1>Book your stay with ChrisBnBHouse</h1>
-    </section>
-
-    <div class="search-box">
-        <div><strong>Location</strong><span>Where are you going?</span></div>
-        <div><strong>Check-in</strong><span>Add date</span></div>
-        <div><strong>Check-out</strong><span>Add date</span></div>
-        <div><strong>Guests</strong><span>Number of guests</span></div>
-        <button class="search-btn">→</button>
-    </div>
-
-    <section class="section">
-        <h2>Popular destinations</h2>
-        <div class="destinations">
-            <div class="card" style="background-image:url('images/spain_image.png')">
-                <span>Spain</span>
-            </div>
-            <div class="card" style="background-image:url('images/london_image.png')">
-                <span>London</span>
-            </div>
-            <div class="card" style="background-image:url('images/italy_image.png')">
-                <span>Italy</span>
-            </div>
-            <div class="card" style="background-image:url('images/amsterdam_image.png')">
-                <span>Amsterdam</span>
+                <nav aria-label="Primary navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html" aria-current="page">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
-    </section>
+    </header>
 
-    <footer class="footer">
-        © 2026 ChrisBnBHouse. All rights reserved.
+    <main id="main">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-card" role="region" aria-label="Booking hero section">
+                    <img class="hero-image" src="images/hero_image.png" alt="Luxury guest room interior" />
+                    <div class="hero-overlay" aria-hidden="true"></div>
+
+                    <div class="hero-inner">
+                        <h1 class="hero-title">Book your stay with ChrisBnBHouse</h1>
+
+                        <div class="booking-wrap">
+                            <form class="booking" id="bookingForm" aria-label="Search availability">
+                                <div class="field">
+                                    <label for="location">Location</label>
+                                    <input id="location" name="location" type="text" placeholder="Where are you going?" autocomplete="off" />
+                                </div>
+
+                                <div class="field">
+                                    <label for="checkin">Check-in</label>
+                                    <input id="checkin" name="checkin" type="date" />
+                                </div>
+
+                                <div class="field">
+                                    <label for="checkout">Check-out</label>
+                                    <input id="checkout" name="checkout" type="date" />
+                                </div>
+
+                                <div class="field">
+                                    <label for="guests">Guests</label>
+                                    <select id="guests" name="guests">
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                    </select>
+                                </div>
+
+                                <button class="search-btn" type="submit" aria-label="Search availability">
+                                    <img class="icon-img" src="images/icons/search_icon.svg" alt="" aria-hidden="true">
+                                </button>
+                            </form>
+                        </div>
+
+                        <p id="bookingMsg" class="helper" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" aria-label="Popular destinations">
+            <h2 class="section-title">Popular destinations</h2>
+
+            <div class="dest-grid">
+                <article class="dest-card" data-destination="Spain" tabindex="0" aria-label="Choose Spain">
+                    <img src="images/spain_image.png" alt="Scenic view in Spain" />
+                    <div class="dest-label">Spain</div>
+                </article>
+
+                <article class="dest-card" data-destination="London" tabindex="0" aria-label="Choose London">
+                    <img src="images/london_image.png" alt="London city landmark" />
+                    <div class="dest-label">London</div>
+                </article>
+
+                <article class="dest-card" data-destination="Italy" tabindex="0" aria-label="Choose Italy">
+                    <img src="images/italy_image.png" alt="Coastal city view in Italy" />
+                    <div class="dest-label">Italy</div>
+                </article>
+
+                <article class="dest-card" data-destination="Amsterdam" tabindex="0" aria-label="Choose Amsterdam">
+                    <img src="images/amsterdam_image.png" alt="Canal scene in Amsterdam" />
+                    <div class="dest-label">Amsterdam</div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>© <span id="year"></span> ChrisBnBHouse. All rights reserved.</small>
+        </div>
     </footer>
 
+    <script>
+        // Tiny helper only for year (allowed JS, but if you want ZERO inline JS, tell me and I’ll move it into script.js)
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>

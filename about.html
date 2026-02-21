@@ -1,44 +1,70 @@
-﻿<!DOCTYPE html>
-<html>
+﻿<!doctype html>
+<html lang="en">
 <head>
-    <title>About - ChrisBnBHouse</title>
-    <link rel="stylesheet" href="/style/styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="About ChrisBnBHouse, our story and gallery." />
+    <title>ChrisBnBHouse | About</title>
+    <link rel="stylesheet" href="style/styles.css" />
+    <script defer src="root/script.js"></script>
 </head>
+
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <nav class="navbar">
-        <div class="logo">ChrisBnBHouse</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="site-header">
+        <div class="container">
+            <div class="navbar">
+                <a class="brand" href="index.html" aria-label="ChrisBnBHouse Home">ChrisBnBHouse</a>
+                <nav aria-label="Primary navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html" aria-current="page">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
 
-    <div class="page-content">
-        <h1>About Us</h1>
-        <p>
-            ChrisBnBHouse provides premium and affordable stays across top destinations in Europe.
-            Our mission is to make booking simple, secure, and enjoyable for every traveler.
-        </p>
-    </div>
+    <main id="main" class="container">
+        <section class="page-hero">
+            <h1>About ChrisBnBHouse</h1>
+            <p class="lead">
+                ChrisBnBHouse is a calm, stylish guest house built for comfort. This site is a static prototype that demonstrates
+                layout, usability, accessibility, and clean front-end structure.
+            </p>
+        </section>
 
-    <div class="page-content">
-        <h2>Host Message</h2>
-        <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed convallis lobortis odio, at venenatis neque molestie in. Morbi mollis vel 
-            dolor laoreet hendrerit. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Morbi magna nunc, ornare 
-            nec tortor et, blandit lacinia risus. Nullam eget aliquet orci. Duis lectus velit, consequat ut faucibus tincidunt, hendrerit ac leo. 
-            In libero risus, fermentum sed nibh sed, tempor aliquam turpis. Nulla facilisi. Etiam rhoncus maximus urna, eu viverra metus porta ac. 
-            In auctor tempus lacus, eget eleifend lectus maximus quis. In volutpat iaculis lectus, eu posuere justo vulputate vel. 
-            Donec viverra sollicitudin laoreet. Vivamus nec orci a felis efficitur luctus quis sed elit. Phasellus commodo mi sed metus mattis, 
-            et semper enim maximus. Quisque varius auctor est, elementum condimentum lacus viverra at.
-        </p>
-    </div>
+        <section class="two-col" aria-label="About details">
+            <div class="panel">
+                <h2 class="section-title">Our guest house</h2>
+                <p>
+                    We focus on simple luxury: clean rooms, quiet nights, and easy booking. The homepage search bar is designed to
+                    be familiar, quick to use, and mobile-friendly.
+                </p>
+                <p>
+                    For the purposes of this coursework, images can be licensed or AI-generated, and captions/references can be added
+                    in the development log and code comments where required.
+                </p>
+            </div>
 
-    <footer class="footer">
-        © 2026 ChrisBnBHouse. All rights reserved.
+            <aside class="panel" aria-label="Key highlights">
+                <h2 class="section-title">Highlights</h2>
+                <ul>
+                    <li>Central booking search UI</li>
+                    <li>Popular destination quick-pick cards</li>
+                    <li>Responsive layout (desktop to mobile)</li>
+                    <li>Semantic HTML + accessible focus states</li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>© <span id="year"></span> ChrisBnBHouse. All rights reserved.</small>
+        </div>
     </footer>
-
 </body>
 </html>
