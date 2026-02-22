@@ -5,7 +5,7 @@
     --muted: #6b6b6b;
     --card: #ffffff;
     --border: #e6e6e6;
-    --primary: #1e5eff; /* blue button like your screenshot */
+    --primary: #1e5eff;
     --primaryText: #ffffff;
     --radius-xl: 28px;
     --radius-lg: 18px;
@@ -128,7 +128,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(.60);
+    filter: brightness(.50);
 }
 
 .hero-overlay {
