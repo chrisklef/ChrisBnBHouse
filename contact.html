@@ -16,7 +16,18 @@
         <div class="container">
             <div class="navbar">
                 <a class="brand" href="index.html" aria-label="ChrisBnBHouse Home">ChrisBnBHouse</a>
-                <nav aria-label="Primary navigation">
+
+                <button class="nav-toggle"
+                        type="button"
+                        data-nav-toggle
+                        aria-controls="primary-navigation"
+                        aria-expanded="false"
+                        aria-label="Open menu">
+                    <span class="nav-toggle-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Menu</span>
+                </button>
+
+                <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
                     <ul class="nav-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About</a></li>
@@ -31,7 +42,7 @@
         <section class="page-hero">
             <h1>Contact us</h1>
             <p class="lead">
-                Send a message and we’ll get back to you. This form includes basic client-side validation for the prototype.
+                Send a message and we’ll get back to you. This is a prototype form with simple client-side validation.
             </p>
         </section>
 
@@ -59,7 +70,7 @@
                     </div>
 
                     <button class="btn" type="submit">Send message</button>
-                    <p id="contactSuccess" aria-live="polite" style="margin:8px 0 0;"></p>
+                    <p id="contactSuccess" class="success-msg" aria-live="polite"></p>
                 </form>
             </div>
 
@@ -68,17 +79,24 @@
 
                 <ul class="contact-list">
                     <li class="contact-item">
-                        <img class="icon-img" src="assets/icons/phone.svg" alt="" aria-hidden="true">
+                        <img class="icon-img" src="images/icons/phone.svg" alt="" aria-hidden="true" />
+                        <span class="sr-only">Phone:</span>
+                        <span>+44 0000 000000</span>
                     </li>
+
                     <li class="contact-item">
-                        <img class="icon-img" src="assets/icons/mail.svg" alt="" aria-hidden="true">
+                        <img class="icon-img" src="images/icons/mail.svg" alt="" aria-hidden="true" />
+                        <span class="sr-only">Email:</span>
                         <span>hello@chrisbnbhouse.example</span>
                     </li>
+
                     <li class="contact-item">
-                        <img class="icon-img" src="assets/icons/pin.svg" alt="" aria-hidden="true">
+                        <img class="icon-img" src="images/icons/pin.svg" alt="" aria-hidden="true" />
+                        <span class="sr-only">Location:</span>
                         <span>Chester, United Kingdom</span>
                     </li>
                 </ul>
+
 
                 <div class="map">
                     <!-- Google Maps embed (no API key required). You can change location -->
@@ -88,6 +106,7 @@
                             src="https://www.google.com/maps?q=Chester%20UK&output=embed">
                     </iframe>
                 </div>
+
             </aside>
         </section>
     </main>

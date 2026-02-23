@@ -16,7 +16,18 @@
         <div class="container">
             <div class="navbar">
                 <a class="brand" href="index.html" aria-label="ChrisBnBHouse Home">ChrisBnBHouse</a>
-                <nav aria-label="Primary navigation">
+
+                <button class="nav-toggle"
+                        type="button"
+                        data-nav-toggle
+                        aria-controls="primary-navigation"
+                        aria-expanded="false"
+                        aria-label="Open menu">
+                    <span class="nav-toggle-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Menu</span>
+                </button>
+
+                <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
                     <ul class="nav-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html" aria-current="page">About</a></li>
@@ -31,33 +42,25 @@
         <section class="page-hero">
             <h1>About ChrisBnBHouse</h1>
             <p class="lead">
-                ChrisBnBHouse is a calm, stylish guest house built for comfort. This site is a static prototype that demonstrates
-                layout, usability, accessibility, and clean front-end structure.
+                We keep the booking experience simple and reliable. Clean design, clear info, and solid basics — the way hospitality should be.
             </p>
         </section>
 
-        <section class="two-col" aria-label="About details">
+        <section class="two-col" aria-label="About section">
             <div class="panel">
-                <h2 class="section-title">Our guest house</h2>
+                <h2 class="section-title">Our story</h2>
                 <p>
-                    We focus on simple luxury: clean rooms, quiet nights, and easy booking. The homepage search bar is designed to
-                    be familiar, quick to use, and mobile-friendly.
-                </p>
-                <p>
-                    For the purposes of this coursework, images can be licensed or AI-generated, and captions/references can be added
-                    in the development log and code comments where required.
+                    ChrisBnBHouse is built around comfort, calm spaces, and a smooth booking flow. We keep things modern,
+                    but we don’t forget what makes guest stays good: clarity, cleanliness, and consistency.
                 </p>
             </div>
 
-            <aside class="panel" aria-label="Key highlights">
-                <h2 class="section-title">Highlights</h2>
-                <ul>
-                    <li>Central booking search UI</li>
-                    <li>Popular destination quick-pick cards</li>
-                    <li>Responsive layout (desktop to mobile)</li>
-                    <li>Semantic HTML + accessible focus states</li>
-                </ul>
-            </aside>
+            <div class="panel">
+                <h2 class="section-title">What we offer</h2>
+                <p>
+                    Straightforward stays, good locations, and a booking experience that works across desktop and mobile — without headaches.
+                </p>
+            </div>
         </section>
     </main>
 

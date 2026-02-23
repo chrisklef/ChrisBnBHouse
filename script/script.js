@@ -1,110 +1,148 @@
-/* root/script.js */
-"use strict";
+(() => {
+    "use strict";
 
-function qs(sel, parent = document) { return parent.querySelector(sel); }
-function qsa(sel, parent = document) { return [...parent.querySelectorAll(sel)]; }
+    // ===== Year in footer =====
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-function setCurrentNav() {
-    const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-    qsa(".nav-links a").forEach(a => {
-        const href = (a.getAttribute("href") || "").toLowerCase();
-        if (href === path) a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
-    });
-}
+    // ===== Mobile Navigation  =====
+    const navToggle = document.querySelector("[data-nav-toggle]");
+    const nav = document.getElementById("primary-navigation");
+    const mobileMQ = window.matchMedia("(max-width: 700px)");
 
-function initDestinationQuickFill() {
-    const locationInput = qs("#location");
-    if (!locationInput) return;
+    if (navToggle && nav) {
+        const focusable = () => nav.querySelector('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
 
-    qsa("[data-destination]").forEach(card => {
-        card.addEventListener("click", () => {
-            const value = card.getAttribute("data-destination");
-            locationInput.value = value || "";
-            locationInput.focus();
+        function setOpen(open) {
+            // mobile dropdown uses body class
+            if (mobileMQ.matches) {
+                document.body.classList.toggle("nav-open", open);
+            } else {
+                // on desktop nav is always visible and we never want "stuck hidden"
+                document.body.classList.remove("nav-open");
+                open = false;
+            }
+
+            navToggle.setAttribute("aria-expanded", String(open));
+            navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+
+            if (open && mobileMQ.matches) {
+                const first = focusable();
+                if (first) first.focus();
+            }
+        }
+
+        // initial state
+        setOpen(false);
+
+        navToggle.addEventListener("click", () => {
+            const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+            setOpen(!isOpen);
         });
-    });
-}
 
-function initBookingForm() {
-    const form = qs("#bookingForm");
-    if (!form) return;
+        // close on outside click 
+        document.addEventListener("click", (e) => {
+            if (!mobileMQ.matches) return;
+            const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+            if (!isOpen) return;
 
-    const locationInput = qs("#location");
-    const checkin = qs("#checkin");
-    const checkout = qs("#checkout");
-    const guests = qs("#guests");
+            const target = e.target;
+            if (!nav.contains(target) && !navToggle.contains(target)) setOpen(false);
+        });
 
-    const msg = qs("#bookingMsg");
+        // close on Escape 
+        document.addEventListener("keydown", (e) => {
+            if (!mobileMQ.matches) return;
+            if (e.key === "Escape") setOpen(false);
+        });
 
-    function setMsg(text, ok = false) {
-        if (!msg) return;
-        msg.textContent = text;
-        msg.style.color = ok ? "#0b6b2f" : "#b00020";
+        // if resizing/orientation change, reset safely
+        mobileMQ.addEventListener("change", () => setOpen(false));
     }
 
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-
-        const loc = locationInput.value.trim();
-        const inDate = checkin.value;
-        const outDate = checkout.value;
-        const g = parseInt(guests.value, 10);
-
-        if (!loc) return setMsg("Please enter a location.");
-        if (!inDate) return setMsg("Please select a check-in date.");
-        if (!outDate) return setMsg("Please select a check-out date.");
-        if (outDate <= inDate) return setMsg("Check-out must be after check-in.");
-        if (!Number.isFinite(g) || g < 1) return setMsg("Guests must be at least 1.");
-
-        setMsg(`Search ready: ${loc} • ${inDate} to ${outDate} • ${g} guest(s).`, true);
-
-        // For a static prototype, we just show a message.
-        // If you build Assessment 2, this is where you'd submit to server or redirect with query params.
-    });
-}
-
-function initContactForm() {
-    const form = qs("#contactForm");
-    if (!form) return;
-
-    const name = qs("#fullName");
-    const email = qs("#email");
-    const message = qs("#message");
-
-    const hintName = qs("#hintName");
-    const hintEmail = qs("#hintEmail");
-    const hintMsg = qs("#hintMsg");
-    const success = qs("#contactSuccess");
-
-    function setHint(el, text) { if (el) el.textContent = text; }
-    function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-
-        let ok = true;
-        setHint(hintName, "");
-        setHint(hintEmail, "");
-        setHint(hintMsg, "");
-        if (success) success.textContent = "";
-
-        if (!name.value.trim()) { setHint(hintName, "Please enter your name."); ok = false; }
-        if (!isEmail(email.value.trim())) { setHint(hintEmail, "Please enter a valid email."); ok = false; }
-        if (message.value.trim().length < 10) { setHint(hintMsg, "Message must be at least 10 characters."); ok = false; }
-
-        if (!ok) return;
-
-        if (success) {
-            success.textContent = "Thanks — your message has been captured for this prototype (static site).";
+    // ===== Destination cards =====
+    const locationInput = document.getElementById("location");
+    const cards = document.querySelectorAll(".dest-card[data-destination]");
+    if (cards.length && locationInput) {
+        function activateCard(card) {
+            const dest = card.getAttribute("data-destination") || "";
+            locationInput.value = dest;
+            locationInput.focus({ preventScroll: false });
+            locationInput.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        form.reset();
-    });
-}
 
-document.addEventListener("DOMContentLoaded", () => {
-    setCurrentNav();
-    initDestinationQuickFill();
-    initBookingForm();
-    initContactForm();
-});
+        cards.forEach((card) => {
+            card.addEventListener("click", () => activateCard(card));
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    activateCard(card);
+                }
+            });
+        });
+    }
+
+    // ===== Booking form  =====
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingMsg = document.getElementById("bookingMsg");
+    if (bookingForm && bookingMsg) {
+        bookingForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const location = (document.getElementById("location")?.value || "").trim();
+            const checkin = document.getElementById("checkin")?.value || "";
+            const checkout = document.getElementById("checkout")?.value || "";
+            const guests = document.getElementById("guests")?.value || "1";
+
+            if (!location) {
+                bookingMsg.textContent = "Please enter a location.";
+                return;
+            }
+            bookingMsg.textContent = `Searching: ${location} — ${checkin || "no check-in"} to ${checkout || "no check-out"} — ${guests} guest(s).`;
+        });
+    }
+
+    // ===== Contact form  =====
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+        const name = document.getElementById("fullName");
+        const email = document.getElementById("email");
+        const msg = document.getElementById("message");
+        const hintName = document.getElementById("hintName");
+        const hintEmail = document.getElementById("hintEmail");
+        const hintMsg = document.getElementById("hintMsg");
+        const success = document.getElementById("contactSuccess");
+
+        function setHint(el, text) {
+            if (el) el.textContent = text;
+        }
+
+        function validEmail(v) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        }
+
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const n = (name?.value || "").trim();
+            const em = (email?.value || "").trim();
+            const m = (msg?.value || "").trim();
+
+            setHint(hintName, "");
+            setHint(hintEmail, "");
+            setHint(hintMsg, "");
+            if (success) success.textContent = "";
+
+            let ok = true;
+
+            if (!n) { setHint(hintName, "Please enter your full name."); ok = false; }
+            if (!em) { setHint(hintEmail, "Please enter your email address."); ok = false; }
+            else if (!validEmail(em)) { setHint(hintEmail, "Please enter a valid email address."); ok = false; }
+            if (!m) { setHint(hintMsg, "Please enter a message."); ok = false; }
+
+            if (!ok) return;
+
+            if (success) success.textContent = "Message sent (prototype). We’ll get back to you soon.";
+            contactForm.reset();
+        });
+    }
+})();

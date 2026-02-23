@@ -17,7 +17,12 @@
             <div class="navbar">
                 <a class="brand" href="index.html" aria-label="ChrisBnBHouse Home">ChrisBnBHouse</a>
 
-                <nav aria-label="Primary navigation">
+                <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu">
+                    <span class="nav-toggle-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Menu</span>
+                </button>
+
+                <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
                     <ul class="nav-links">
                         <li><a href="index.html" aria-current="page">Home</a></li>
                         <li><a href="about.html">About</a></li>
@@ -68,7 +73,7 @@
                                 </div>
 
                                 <button class="search-btn" type="submit" aria-label="Search availability">
-                                    <img class="icon-img" src="images/icons/search_icon.svg" alt="" aria-hidden="true">
+                                    <img class="icon-img" src="images/icons/right.svg" alt="" aria-hidden="true" />
                                 </button>
                             </form>
                         </div>
@@ -83,25 +88,25 @@
             <h2 class="section-title">Popular destinations</h2>
 
             <div class="dest-grid">
-                <article class="dest-card" data-destination="Spain" tabindex="0" aria-label="Choose Spain">
+                <button class="dest-card" type="button" data-destination="Spain" aria-label="Choose Spain">
                     <img src="images/spain_image.png" alt="Scenic view in Spain" />
                     <div class="dest-label">Spain</div>
-                </article>
+                </button>
 
-                <article class="dest-card" data-destination="London" tabindex="0" aria-label="Choose London">
+                <button class="dest-card" type="button" data-destination="London" aria-label="Choose London">
                     <img src="images/london_image.png" alt="London city landmark" />
                     <div class="dest-label">London</div>
-                </article>
+                </button>
 
-                <article class="dest-card" data-destination="Italy" tabindex="0" aria-label="Choose Italy">
+                <button class="dest-card" type="button" data-destination="Italy" aria-label="Choose Italy">
                     <img src="images/italy_image.png" alt="Coastal city view in Italy" />
                     <div class="dest-label">Italy</div>
-                </article>
+                </button>
 
-                <article class="dest-card" data-destination="Amsterdam" tabindex="0" aria-label="Choose Amsterdam">
-                    <img src="images/amsterdam_image.png" alt="Canal scene in Amsterdam" />
+                <button class="dest-card" type="button" data-destination="Amsterdam" aria-label="Choose Amsterdam">
+                    <img src="images/amsterdam_image.png" alt="Canal view in Amsterdam" />
                     <div class="dest-label">Amsterdam</div>
-                </article>
+                </button>
             </div>
         </section>
     </main>
@@ -111,10 +116,5 @@
             <small>© <span id="year"></span> ChrisBnBHouse. All rights reserved.</small>
         </div>
     </footer>
-
-    <script>
-        // Tiny helper only for year (allowed JS, but if you want ZERO inline JS, tell me and I’ll move it into script.js)
-        document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
 </body>
 </html>
